@@ -1,0 +1,873 @@
+<!--
+Bruksanvisning:
+1) Lagre denne filen som "begrepsoving.html".
+2) Åpne filen i en nettleser (mobil eller PC).
+3) Trykk "Start øving" for å komme i gang.
+4) Bruk fanene Flashcards, Quiz og Skriv selv.
+5) "Lærervisning" viser alt innhold og fasit samlet for utskrift.
+6) "Tilbakestill" nullstiller poeng og progresjon lokalt i nettleseren.
+-->
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Begrepsøving - Medier og informasjon</title>
+  <style>
+    :root {
+      --bg: #f4f9f8;
+      --card: #ffffff;
+      --text: #142024;
+      --muted: #44606a;
+      --primary: #006d77;
+      --primary-dark: #005a62;
+      --accent: #ee9b00;
+      --ok: #1f7a4d;
+      --bad: #a22a2a;
+      --border: #d6e2e6;
+      --shadow: 0 8px 20px rgba(6, 54, 67, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(circle at 15% 5%, #d9f0ef 0%, transparent 35%),
+        radial-gradient(circle at 85% 95%, #ffe7bd 0%, transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      width: min(1000px, 94vw);
+      margin: 0 auto;
+      padding: 1rem 0 2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 0.6rem;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0.4rem 0;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #89c5cc;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e5f1f3;
+      color: #13363d;
+    }
+
+    .btn-warning {
+      background: #ffeac4;
+      color: #704800;
+    }
+
+    .tabbar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      background: #e8eef1;
+      color: #17323a;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #221b0b;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: #e6f4f1;
+      color: #155842;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .answer-box {
+      margin-top: 0.8rem;
+      padding: 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fafdfd;
+    }
+
+    .feedback-ok {
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .feedback-bad {
+      color: var(--bad);
+      font-weight: 700;
+    }
+
+    .option-list {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #f2f7f8;
+      color: #1a2e33;
+      border: 1px solid #d4e4e8;
+      font-weight: 600;
+    }
+
+    .status-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-top: 0.7rem;
+    }
+
+    .timer {
+      font-weight: 800;
+      color: #7a4d00;
+      background: #fff3db;
+      border: 1px solid #ffd186;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .level-badge {
+      background: #dff1ff;
+      color: #0e4b73;
+      border: 1px solid #b6d8ef;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 0.8rem;
+      border-radius: 10px;
+      border: 1px solid #b9ccd3;
+      font-size: 1rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    ul {
+      margin: 0.3rem 0 0.4rem 1.1rem;
+      padding: 0;
+    }
+
+    li {
+      margin: 0.2rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .tabbar {
+        grid-template-columns: 1fr;
+      }
+      button {
+        width: 100%;
+      }
+      .btn-row button {
+        width: auto;
+        flex: 1;
+      }
+    }
+
+    @media print {
+      #homeView, #appView .tabbar, #appView .btn-row, #appView .status-line, #teacherToggleBtn {
+        display: none !important;
+      }
+      body {
+        background: white;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #999;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section id="homeView" class="card">
+      <h1>Begrepsøving i medieforståelse</h1>
+      <p>Her trener du på tre sentrale begreper: <strong>allmennkringkasting</strong>, <strong>filterboble</strong> og <strong>informasjonskløften</strong>.</p>
+      <p class="muted">Velg mellom flashcards, quiz og skriv selv. Ingen data sendes ut av nettleseren.</p>
+      <div class="btn-row">
+        <button id="startBtn" class="btn-primary">Start øving</button>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="card">
+        <h2>Øvingsmodus</h2>
+        <div class="tabbar">
+          <button class="tab-btn" data-mode="flashcards">A) Flashcards</button>
+          <button class="tab-btn" data-mode="quiz">B) Quiz</button>
+          <button class="tab-btn" data-mode="skrivselv">C) Skriv selv</button>
+        </div>
+        <div class="status-line">
+          <span class="pill" id="bestScorePill">Beste quizscore: 0/9</span>
+          <span class="muted" id="privacyNote">Lagring skjer kun lokalt (localStorage).</span>
+        </div>
+        <div class="btn-row">
+          <button id="teacherToggleBtn" class="btn-secondary">Lærervisning</button>
+          <button id="resetBtn" class="btn-warning">Tilbakestill</button>
+        </div>
+      </div>
+
+      <section id="flashcardsMode" class="card hidden"></section>
+      <section id="quizMode" class="card hidden"></section>
+      <section id="skrivselvMode" class="card hidden"></section>
+      <section id="teacherView" class="card hidden"></section>
+    </section>
+  </div>
+
+  <script>
+    const storageKeys = {
+      bestScore: "begrep_best_quizscore",
+      lastMode: "begrep_last_mode"
+    };
+
+    const concepts = [
+      {
+        id: "allmennkringkasting",
+        term: "Allmennkringkasting",
+        explanation: "Allmennkringkasting betyr at medier skal lage innhold for hele befolkningen, ikke bare for en liten gruppe. Innholdet skal være variert, opplysende og tilgjengelig for alle. Typiske tema er nyheter, kultur, underholdning og samfunnsstoff.",
+        example: "NRKs dagsrevy og barne-tv er eksempler på allmennkringkasting fordi innholdet er laget for mange ulike seere.",
+        scenarios: [
+          "Skolen bruker et nyhetsinnslag fra NRK som forklarer valget på en enkel måte for alle elever.",
+          "En familie med ulike interesser finner både sport, dokumentar og barnesendinger i samme kanal.",
+          "I samfunnsfag diskuterer klassen hvorfor en kanal sender programmer på ulike dialekter og minoritetsspråk."
+        ],
+        keywords: ["hele befolkningen", "for alle", "variert", "nyheter", "samfunn", "tilgjengelig"]
+      },
+      {
+        id: "filterboble",
+        term: "Filterboble",
+        explanation: "En filterboble oppstår når algoritmer viser deg mer av det du allerede liker eller mener. Da får du færre motstridende synspunkter i feeden din. Det kan gjøre det vanskeligere å se hele bildet i en sak.",
+        example: "Hvis du bare får videoer som støtter ett syn i en debatt, er du sannsynligvis i en filterboble.",
+        scenarios: [
+          "Etter at en elev liker mange treningsvideoer, blir nesten hele forsidefeeden fylt med samme type innhold.",
+          "I en klassedebatt viser to elever helt ulike nyhetskilder fordi appene deres anbefaler forskjellig innhold.",
+          "En elev tror alle mener det samme om en sak fordi hun nesten aldri ser innlegg som er uenige."
+        ],
+        keywords: ["algoritme", "feed", "bare", "samme", "ulike syn", "anbefaling"]
+      },
+      {
+        id: "informasjonskløften",
+        term: "Informasjonskløften",
+        explanation: "Informasjonskløften handler om forskjeller i tilgang til informasjon, teknologi og digital kompetanse. Noen kan lett finne, vurdere og bruke informasjon, mens andre faller utenfor. Dette kan gi ulik mulighet til å delta i skole, arbeid og samfunn.",
+        example: "Når noen elever har stabilt nett hjemme og andre ikke har det, kan informasjonskløften bli større.",
+        scenarios: [
+          "To elever får samme lekse, men bare en av dem har raskt internett og egen PC hjemme.",
+          "En besteforelder sliter med digitale skjema og får ikke tilgang til viktig offentlig informasjon.",
+          "I en klasse er det store forskjeller i hvor godt elevene kan vurdere om en nettartikkel er troverdig."
+        ],
+        keywords: ["tilgang", "teknologi", "digital kompetanse", "ulikhet", "utenfor", "troverdighet"]
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        id: "q1",
+        concept: "allmennkringkasting",
+        type: "mcq",
+        question: "Hva beskriver best allmennkringkasting?",
+        options: [
+          "Innhold laget for hele befolkningen med variasjon i tema",
+          "Betalte annonser som styrer alle nyhetssaker",
+          "Private grupper med lukket medlemskap",
+          "Kun kortvideoer for ungdom på sosiale medier"
+        ],
+        answerIndex: 0
+      },
+      {
+        id: "q2",
+        concept: "allmennkringkasting",
+        type: "scenario",
+        question: "Scenario: En kanal lager nyheter, kulturprogram og barnesendinger for ulike aldersgrupper. Hvilket begrep passer best?",
+        options: ["Filterboble", "Informasjonskløften", "Allmennkringkasting", "Klikkagn"],
+        answerIndex: 2
+      },
+      {
+        id: "q3",
+        concept: "allmennkringkasting",
+        type: "mcq",
+        question: "Hvorfor er allmennkringkasting viktig i et demokrati?",
+        options: [
+          "Fordi den kan gi bred informasjon som mange kan bruke",
+          "Fordi den alltid er raskere enn sosiale medier",
+          "Fordi den bare viser det folk allerede er enige i",
+          "Fordi den ikke trenger redaksjonelle vurderinger"
+        ],
+        answerIndex: 0
+      },
+      {
+        id: "q4",
+        concept: "filterboble",
+        type: "mcq",
+        question: "Hva er en typisk effekt av en filterboble?",
+        options: [
+          "Du mottar flere perspektiver enn vanlig",
+          "Du får mest innhold som likner det du allerede liker",
+          "Du blir tvunget til å lese lange fagartikler",
+          "Du mister all tilgang til nyheter"
+        ],
+        answerIndex: 1
+      },
+      {
+        id: "q5",
+        concept: "filterboble",
+        type: "scenario",
+        question: "Scenario: Du ser nesten bare innlegg som bekrefter dine egne meninger i en sak. Hvilket begrep passer best?",
+        options: ["Allmennkringkasting", "Kildekritikk", "Informasjonskløften", "Filterboble"],
+        answerIndex: 3
+      },
+      {
+        id: "q6",
+        concept: "filterboble",
+        type: "mcq",
+        question: "Hva bidrar ofte til at filterbobler oppstår?",
+        options: [
+          "Algoritmer som velger innhold basert på tidligere klikk",
+          "At nyheter blir sendt på TV til faste tider",
+          "At alle bruker samme lærebok",
+          "At skolene har bibliotek"
+        ],
+        answerIndex: 0
+      },
+      {
+        id: "q7",
+        concept: "informasjonskløften",
+        type: "mcq",
+        question: "Hva handler informasjonskløften om?",
+        options: [
+          "Forskjeller i tilgang til informasjon og digital kompetanse",
+          "Forskjeller mellom papiravis og nettavis",
+          "Kun problemer med stavefeil på nett",
+          "At alle får like mye informasjon"
+        ],
+        answerIndex: 0
+      },
+      {
+        id: "q8",
+        concept: "informasjonskløften",
+        type: "scenario",
+        question: "Scenario: En elev har ikke stabilt internett hjemme og får ikke gjort digitale skoleoppgaver. Hvilket begrep passer best?",
+        options: ["Filterboble", "Informasjonskløften", "Allmennkringkasting", "Podkast"],
+        answerIndex: 1
+      },
+      {
+        id: "q9",
+        concept: "informasjonskløften",
+        type: "mcq",
+        question: "Hvilket tiltak kan redusere informasjonskløften?",
+        options: [
+          "Mindre opplæring i kildekritikk",
+          "At kun noen fa får tilgang til digitale verktøy",
+          "Bedre digital opplæring og likere tilgang til utstyr",
+          "At nyheter kun publiseres bak betalingsmur"
+        ],
+        answerIndex: 2
+      }
+    ];
+
+    const writingTasks = [
+      {
+        concept: "allmennkringkasting",
+        scenario: "Scenario: Kommunen diskuterer hvorfor NRK skal ha programmer for barn, voksne, eldre og minoritetsspråk. Forklar begrepet som passer.",
+      },
+      {
+        concept: "filterboble",
+        scenario: "Scenario: Etter noen likes får en elev nesten bare videoer med samme mening om en politisk sak. Forklar begrepet som passer.",
+      },
+      {
+        concept: "informasjonskløften",
+        scenario: "Scenario: I klassen mangler noen elever både nett og digital trening, og faller bakpå i skolearbeid. Forklar begrepet som passer.",
+      }
+    ];
+
+    const state = {
+      started: false,
+      mode: "flashcards",
+      flashIndex: 0,
+      flashReveal: false,
+      quiz: {
+        items: [],
+        index: 0,
+        score: 0,
+        answered: false,
+        mode: "standard",
+        streak: 0,
+        bestStreak: 0,
+        level: 1,
+        timePerQuestion: 15,
+        timeLeft: 15,
+        timerId: null
+      },
+      writingIndex: 0
+    };
+
+    const el = {
+      homeView: document.getElementById("homeView"),
+      appView: document.getElementById("appView"),
+      startBtn: document.getElementById("startBtn"),
+      tabBtns: Array.from(document.querySelectorAll(".tab-btn")),
+      flashcardsMode: document.getElementById("flashcardsMode"),
+      quizMode: document.getElementById("quizMode"),
+      skrivselvMode: document.getElementById("skrivselvMode"),
+      teacherView: document.getElementById("teacherView"),
+      teacherToggleBtn: document.getElementById("teacherToggleBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      bestScorePill: document.getElementById("bestScorePill")
+    };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getBestScore() {
+      return Number(localStorage.getItem(storageKeys.bestScore) || 0);
+    }
+
+    function setBestScore(score) {
+      const best = getBestScore();
+      if (score > best) {
+        localStorage.setItem(storageKeys.bestScore, String(score));
+      }
+      updateBestScoreUI();
+    }
+
+    function updateBestScoreUI() {
+      el.bestScorePill.textContent = `Beste quizscore: ${getBestScore()}/9`;
+    }
+
+    function saveLastMode(mode) {
+      localStorage.setItem(storageKeys.lastMode, mode);
+    }
+
+    function getLastMode() {
+      return localStorage.getItem(storageKeys.lastMode) || "flashcards";
+    }
+
+    function startApp() {
+      state.started = true;
+      el.homeView.classList.add("hidden");
+      el.appView.classList.remove("hidden");
+      startQuiz();
+      state.writingIndex = Math.floor(Math.random() * writingTasks.length);
+      switchMode(getLastMode());
+    }
+
+    function switchMode(mode) {
+      clearQuizTimer();
+      state.mode = mode;
+      saveLastMode(mode);
+      el.tabBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.mode === mode));
+      el.flashcardsMode.classList.add("hidden");
+      el.quizMode.classList.add("hidden");
+      el.skrivselvMode.classList.add("hidden");
+      el.teacherView.classList.add("hidden");
+      if (mode === "flashcards") {
+        renderFlashcards();
+        el.flashcardsMode.classList.remove("hidden");
+      } else if (mode === "quiz") {
+        renderQuiz();
+        el.quizMode.classList.remove("hidden");
+      } else {
+        renderWriting();
+        el.skrivselvMode.classList.remove("hidden");
+      }
+      el.teacherToggleBtn.textContent = "Lærervisning";
+    }
+
+    function renderFlashcards() {
+      const concept = concepts[state.flashIndex];
+      el.flashcardsMode.innerHTML = `
+        <h2>Flashcards</h2>
+        <p class="muted">Kort ${state.flashIndex + 1} av ${concepts.length}</p>
+        <div class="answer-box">
+          <h3>${concept.term}</h3>
+          ${state.flashReveal ? `
+            <p>${concept.explanation}</p>
+            <p><strong>Eksempelsetning:</strong> ${concept.example}</p>
+            <p><strong>Scenario:</strong> ${concept.scenarios[0]}</p>
+          ` : `<p class="muted">Trykk "Vis forklaring" for å sjekke om du husker begrepet.</p>`}
+        </div>
+        <div class="btn-row">
+          <button id="showFlashBtn" class="btn-primary">Vis forklaring</button>
+          <button id="nextFlashBtn" class="btn-secondary">Neste</button>
+        </div>
+      `;
+      document.getElementById("showFlashBtn").addEventListener("click", () => {
+        state.flashReveal = true;
+        renderFlashcards();
+      });
+      document.getElementById("nextFlashBtn").addEventListener("click", () => {
+        state.flashIndex = (state.flashIndex + 1) % concepts.length;
+        state.flashReveal = false;
+        renderFlashcards();
+      });
+    }
+
+    function startQuiz() {
+      clearQuizTimer();
+      state.quiz.items = shuffle(quizQuestions);
+      state.quiz.index = 0;
+      state.quiz.score = 0;
+      state.quiz.answered = false;
+      state.quiz.streak = 0;
+      state.quiz.bestStreak = 0;
+      state.quiz.level = 1;
+      state.quiz.timeLeft = state.quiz.timePerQuestion;
+    }
+
+    function clearQuizTimer() {
+      if (state.quiz.timerId) {
+        clearInterval(state.quiz.timerId);
+        state.quiz.timerId = null;
+      }
+    }
+
+    function getLevelFromScore(score) {
+      if (score >= 8) return 3;
+      if (score >= 5) return 2;
+      return 1;
+    }
+
+    function levelLabel(level) {
+      if (level === 3) return "Nivå 3: Mester";
+      if (level === 2) return "Nivå 2: På vei";
+      return "Nivå 1: Oppstart";
+    }
+
+    function startQuestionTimer() {
+      clearQuizTimer();
+      if (state.quiz.mode !== "tidsmodus") return;
+      state.quiz.timeLeft = state.quiz.timePerQuestion;
+      const timerText = document.getElementById("timerText");
+      if (timerText) timerText.textContent = `Tid igjen: ${state.quiz.timeLeft}s`;
+      state.quiz.timerId = setInterval(() => {
+        state.quiz.timeLeft -= 1;
+        const timerEl = document.getElementById("timerText");
+        if (timerEl) timerEl.textContent = `Tid igjen: ${Math.max(0, state.quiz.timeLeft)}s`;
+        if (state.quiz.timeLeft <= 0) {
+          clearQuizTimer();
+          handleQuizAnswer(-1, true);
+        }
+      }, 1000);
+    }
+
+    function handleQuizAnswer(answerIndex, timedOut = false) {
+      const q = state.quiz.items[state.quiz.index];
+      if (!q || state.quiz.answered) return;
+      state.quiz.answered = true;
+      clearQuizTimer();
+      const correct = answerIndex === q.answerIndex;
+      if (correct) {
+        state.quiz.score += 1;
+        state.quiz.streak += 1;
+        state.quiz.bestStreak = Math.max(state.quiz.bestStreak, state.quiz.streak);
+      } else {
+        state.quiz.streak = 0;
+      }
+      state.quiz.level = getLevelFromScore(state.quiz.score);
+      setBestScore(state.quiz.score);
+      const rightText = q.options[q.answerIndex];
+      let msg = "";
+      if (timedOut) {
+        msg = `Tiden er ute. Riktig svar er: "${rightText}".`;
+      } else if (correct) {
+        msg = `Riktig! +1 poeng. Kombo: ${state.quiz.streak}.`;
+      } else {
+        msg = `Ikke helt. Riktig svar er: "${rightText}".`;
+      }
+      renderQuiz(msg);
+      state.quiz.answered = false;
+    }
+
+    function renderQuiz(message = "") {
+      const q = state.quiz.items[state.quiz.index];
+      if (!q) {
+        const summary = `
+          <h2>Quiz</h2>
+          <p><strong>Ferdig!</strong> Du fikk ${state.quiz.score} av 9 poeng.</p>
+          <p class="muted">Beste score: ${getBestScore()} av 9.</p>
+          <p class="muted">Beste kombo denne runden: ${state.quiz.bestStreak}.</p>
+          <p><span class="level-badge">${levelLabel(state.quiz.level)}</span></p>
+          <div class="btn-row">
+            <button id="restartQuizBtn" class="btn-primary">Start quiz på nytt</button>
+          </div>
+        `;
+        el.quizMode.innerHTML = summary;
+        document.getElementById("restartQuizBtn").addEventListener("click", () => {
+          startQuiz();
+          renderQuiz();
+        });
+        return;
+      }
+
+      const progress = state.quiz.index + 1;
+      const feedbackClass = message
+        ? (message.startsWith("Riktig") ? "feedback-ok" : "feedback-bad")
+        : "";
+      const optionsHtml = q.options.map((option, i) => `
+        <button class="option-btn" data-answer="${i}">${String.fromCharCode(65 + i)}. ${option}</button>
+      `).join("");
+
+      el.quizMode.innerHTML = `
+        <h2>Quiz</h2>
+        <div class="status-line">
+          <span class="pill">Sporsmal ${progress} av 9</span>
+          <span class="pill">Poeng: ${state.quiz.score}</span>
+          <span class="pill">Kombo: ${state.quiz.streak}</span>
+          <span class="level-badge">${levelLabel(state.quiz.level)}</span>
+          <span id="timerText" class="timer ${state.quiz.mode === "tidsmodus" ? "" : "hidden"}">Tid igjen: ${state.quiz.timeLeft}s</span>
+        </div>
+        <div class="btn-row">
+          <button id="quizStandardBtn" class="${state.quiz.mode === "standard" ? "btn-primary" : "btn-secondary"}">Standard</button>
+          <button id="quizTimedBtn" class="${state.quiz.mode === "tidsmodus" ? "btn-primary" : "btn-secondary"}">Tidsmodus (15s)</button>
+        </div>
+        <div class="answer-box">
+          <p><strong>${q.question}</strong></p>
+          <div class="option-list">${optionsHtml}</div>
+          <div id="quizFeedback" class="answer-box ${feedbackClass} ${message ? "" : "hidden"}">${message}</div>
+        </div>
+        <div class="btn-row">
+          <button id="nextQuizBtn" class="btn-secondary ${message ? "" : "hidden"}">Neste spørsmål</button>
+        </div>
+      `;
+
+      document.getElementById("quizStandardBtn").addEventListener("click", () => {
+        if (state.quiz.mode === "standard") return;
+        state.quiz.mode = "standard";
+        startQuiz();
+        renderQuiz();
+      });
+
+      document.getElementById("quizTimedBtn").addEventListener("click", () => {
+        if (state.quiz.mode === "tidsmodus") return;
+        state.quiz.mode = "tidsmodus";
+        startQuiz();
+        renderQuiz();
+      });
+
+      Array.from(el.quizMode.querySelectorAll(".option-btn")).forEach(btn => {
+        btn.addEventListener("click", () => {
+          handleQuizAnswer(Number(btn.dataset.answer));
+        });
+      });
+
+      const nextBtn = document.getElementById("nextQuizBtn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          state.quiz.index += 1;
+          renderQuiz();
+        });
+      }
+
+      if (!message) {
+        startQuestionTimer();
+      }
+    }
+
+    function evaluateWriting(text, concept) {
+      const cleaned = text.toLowerCase();
+      const checks = concept.keywords.map((kw) => ({
+        keyword: kw,
+        ok: cleaned.includes(kw.toLowerCase())
+      }));
+      const missing = checks.filter(c => !c.ok).map(c => c.keyword);
+      let suggestion = "";
+      if (missing.length === 0) {
+        suggestion = "Bra! Du har med sentrale poeng. Forbedring: legg gjerne til et konkret eksempel fra hverdagen din.";
+      } else {
+        suggestion = `Forbedringsforslag: Forklar tydeligere hvordan ${concept.term.toLowerCase()} henger sammen med ${missing.slice(0, 3).join(", ")}. Avslutt med en konkret setning som viser begrepet i praksis.`;
+      }
+      return { checks, suggestion };
+    }
+
+    function renderWriting(result) {
+      const task = writingTasks[state.writingIndex];
+      const concept = concepts.find(c => c.id === task.concept);
+      const checklistHtml = result ? `
+        <h3>Sjekkliste</h3>
+        <ul>
+          ${result.checks.map(c => `<li class="${c.ok ? "feedback-ok" : "feedback-bad"}">${c.ok ? "Ja" : "Mangler"}: Har du nevnt "${c.keyword}"?</li>`).join("")}
+        </ul>
+        <p><strong>Forslag til forbedring:</strong> ${result.suggestion}</p>
+        <p class="muted"><strong>Eksempelsetning:</strong> ${concept.example}</p>
+      ` : "";
+
+      el.skrivselvMode.innerHTML = `
+        <h2>Skriv selv</h2>
+        <p><strong>${task.scenario}</strong></p>
+        <p class="muted">Skriv 3-5 setninger der du forklarer begrepet med egne ord.</p>
+        <textarea id="writingInput" placeholder="Skriv forklaringen din her..."></textarea>
+        <div class="btn-row">
+          <button id="submitWritingBtn" class="btn-primary">Send inn svar</button>
+          <button id="newWritingBtn" class="btn-secondary">Nytt scenario</button>
+        </div>
+        <div class="answer-box ${result ? "" : "hidden"}" id="writingFeedback">
+          ${checklistHtml}
+        </div>
+      `;
+
+      document.getElementById("submitWritingBtn").addEventListener("click", () => {
+        const txt = document.getElementById("writingInput").value.trim();
+        if (!txt) {
+          alert("Skriv litt tekst for du sender inn.");
+          return;
+        }
+        renderWriting(evaluateWriting(txt, concept));
+      });
+
+      document.getElementById("newWritingBtn").addEventListener("click", () => {
+        state.writingIndex = Math.floor(Math.random() * writingTasks.length);
+        renderWriting();
+      });
+    }
+
+    function renderTeacherView() {
+      const allConceptHtml = concepts.map((c, idx) => `
+        <article class="answer-box">
+          <h3>${idx + 1}. ${c.term}</h3>
+          <p><strong>Forklaring:</strong> ${c.explanation}</p>
+          <p><strong>Eksempelsetning:</strong> ${c.example}</p>
+          <p><strong>Scenarier:</strong></p>
+          <ul>${c.scenarios.map(s => `<li>${s}</li>`).join("")}</ul>
+        </article>
+      `).join("");
+
+      const fasitHtml = quizQuestions.map((q, i) => `
+        <li>
+          <strong>${i + 1}.</strong> ${q.question}<br />
+          <span class="muted">Fasit: ${q.options[q.answerIndex]}</span>
+        </li>
+      `).join("");
+
+      el.teacherView.innerHTML = `
+        <h2>Lærervisning (for utskrift)</h2>
+        <p class="muted">Her vises alle forklaringer, scenarier og quizfasit samlet.</p>
+        ${allConceptHtml}
+        <article class="answer-box">
+          <h3>Quiz - fasit (9 spørsmål)</h3>
+          <ol>${fasitHtml}</ol>
+        </article>
+      `;
+    }
+
+    function toggleTeacherView() {
+      const isHidden = el.teacherView.classList.contains("hidden");
+      if (isHidden) {
+        renderTeacherView();
+        el.teacherView.classList.remove("hidden");
+        el.teacherToggleBtn.textContent = "Skjul lærervisning";
+      } else {
+        el.teacherView.classList.add("hidden");
+        el.teacherToggleBtn.textContent = "Lærervisning";
+      }
+    }
+
+    function resetAll() {
+      const confirmReset = confirm("Vil du tilbakestille poeng og progresjon?");
+      if (!confirmReset) return;
+      clearQuizTimer();
+      localStorage.removeItem(storageKeys.bestScore);
+      localStorage.removeItem(storageKeys.lastMode);
+      state.flashIndex = 0;
+      state.flashReveal = false;
+      state.writingIndex = 0;
+      startQuiz();
+      updateBestScoreUI();
+      switchMode("flashcards");
+    }
+
+    function bindEvents() {
+      el.startBtn.addEventListener("click", startApp);
+      el.tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchMode(btn.dataset.mode));
+      });
+      el.teacherToggleBtn.addEventListener("click", toggleTeacherView);
+      el.resetBtn.addEventListener("click", resetAll);
+    }
+
+    bindEvents();
+    updateBestScoreUI();
+  </script>
+</body>
+</html>
